@@ -1,45 +1,51 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import game1 from '../assets/beataboo-capsule-header.png';
-import game2 from '../assets/abscinema.png';
-import game3 from '../assets/abscinema.png';
+import beatABooArt from '../assets/beataboo-capsule-header.png';
+import scrapItArt from '../assets/scrapit-feature-graphic.png';
+import ideaArt from '../assets/abscinema.png';
 import './Games.css';
 
+// Every visible text is a key under `games` in translations.js.
 const gamesData = [
   {
     id: 1,
     title: 'Beat A Boo!',
-    genre: 'Co-op Action',
-    description: "An online co-op game blending horror with music. Run from vile creatures, destroy objects, and do the Devil's bidding.",    
-    image: game1,
+    genreKey: 'genreCoop',
+    descKey: 'game1Desc',
+    statusKey: 'statusDemoOut',
+    ctaKey: 'playDemo',
+    tagKeys: ['tagAction', 'tagRhythm', 'tagMultiplayer'],
+    image: beatABooArt,
     imageAspect: '920 / 430',
     trailerId: 'eWQwN8-ZinE',
     color: '#9954e2ff',
-    status: 'Free Demo Out Now',
-    tags: ['Action', 'Rhythm', 'Multiplayer'],
-    steamUrl: 'https://store.steampowered.com/app/4537500/Beat_A_Boo/',
+    url: 'https://store.steampowered.com/app/4537500/Beat_A_Boo/',
   },
   {
     id: 2,
-    title: 'Idea In Development',
-    genre: 'Idea',
-    description: 'Who knows what this one will bring.',
-    image: game2,
-    color: '#00d4ff',
-    status: 'In Development',
-    tags: ['Idea', 'In Development'],
-    steamUrl: null,
+    title: 'ScrapIt!',
+    genreKey: 'genreTycoon',
+    descKey: 'scrapitDesc',
+    statusKey: 'statusOutNow',
+    ctaKey: 'getOnPlay',
+    tagKeys: ['tagTycoon', 'tagVillage', 'tagPixel'],
+    image: scrapItArt,
+    imageAspect: '1024 / 500',
+    trailerId: 'G4JcFqbOOOs',
+    color: '#ff9f1c',
+    url: 'https://play.google.com/store/apps/details?id=com.vickgames.scrapit',
   },
   {
     id: 3,
-    title: 'Idea In Development',
-    genre: 'Idea',
-    description: 'Who knows what this one will bring.',
-    image: game3,
+    titleKey: 'game2Title',
+    genreKey: 'genreIdea',
+    descKey: 'game2Desc',
+    statusKey: 'statusInDev',
+    ctaKey: 'comingSoonBtn',
+    tagKeys: ['genreIdea', 'statusInDev'],
+    image: ideaArt,
     color: '#39ff14',
-    status: 'In Development',
-    tags: ['Idea', 'In Development'],
-    steamUrl: null,
+    url: null,
   },
 ];
 
@@ -63,6 +69,9 @@ function Games() {
     return () => observer.disconnect();
   }, []);
 
+  const titleOf = (game) => game.title ?? t('games', game.titleKey);
+  const game = gamesData[activeGame];
+
   return (
     <section id="games" className="games" ref={sectionRef}>
       <div className="games__container">
@@ -81,22 +90,18 @@ function Games() {
         <div className="games__showcase">
           {/* Game Cards Selector */}
           <div className="games__selector">
-            {gamesData.map((game, index) => (
+            {gamesData.map((g, index) => (
               <button
-                key={game.id}
-                id={`game-select-${game.id}`}
+                key={g.id}
+                id={`game-select-${g.id}`}
                 className={`games__selector-item ${activeGame === index ? 'games__selector-item--active' : ''}`}
                 onClick={() => setActiveGame(index)}
-                style={{ '--game-color': game.color }}
+                style={{ '--game-color': g.color }}
               >
                 <span className="games__selector-number">{String(index + 1).padStart(2, '0')}</span>
                 <div className="games__selector-info">
-                  <span className="games__selector-title">
-                    {game.id === 1 ? 'Beat A Boo!' : t('games', 'game2Title')}
-                  </span>
-                  <span className="games__selector-genre">
-                    {game.id === 1 ? t('games', 'genreCoop') : t('games', 'genreIdea')}
-                  </span>
+                  <span className="games__selector-title">{titleOf(g)}</span>
+                  <span className="games__selector-genre">{t('games', g.genreKey)}</span>
                 </div>
                 <span className="games__selector-arrow">→</span>
               </button>
@@ -106,76 +111,65 @@ function Games() {
           {/* Active Game Display */}
           <div className="games__display" key={activeGame}>
             <div
-              className={`games__display-image-wrapper ${gamesData[activeGame].imageAspect ? 'games__display-image-wrapper--capsule' : ''}`}
-              style={gamesData[activeGame].imageAspect ? { aspectRatio: gamesData[activeGame].imageAspect, height: 'auto' } : undefined}
+              className={`games__display-image-wrapper ${game.imageAspect ? 'games__display-image-wrapper--capsule' : ''}`}
+              style={game.imageAspect ? { aspectRatio: game.imageAspect, height: 'auto' } : undefined}
             >
               <img
-                src={gamesData[activeGame].image}
-                alt={gamesData[activeGame].title}
+                src={game.image}
+                alt={titleOf(game)}
                 className="games__display-image"
               />
               <div className="games__display-overlay"></div>
               <span
                 className="games__display-status"
-                style={{ background: gamesData[activeGame].color }}
+                style={{ background: game.color }}
               >
-                {gamesData[activeGame].id === 1 ? t('games', 'statusDemoOut') : t('games', 'statusInDev')}
+                {t('games', game.statusKey)}
               </span>
             </div>
 
             <div className="games__display-info">
-              <div className="games__display-genre-badge" style={{ borderColor: gamesData[activeGame].color, color: gamesData[activeGame].color }}>
-                {gamesData[activeGame].id === 1 ? t('games', 'genreCoop') : t('games', 'genreIdea')}
+              <div className="games__display-genre-badge" style={{ borderColor: game.color, color: game.color }}>
+                {t('games', game.genreKey)}
               </div>
-              <h3 className="games__display-title">
-                {gamesData[activeGame].id === 1 ? 'Beat A Boo!' : t('games', 'game2Title')}
-              </h3>
-              <p className="games__display-desc">
-                {gamesData[activeGame].id === 1 ? t('games', 'game1Desc') : t('games', 'game2Desc')}
-              </p>
+              <h3 className="games__display-title">{titleOf(game)}</h3>
+              <p className="games__display-desc">{t('games', game.descKey)}</p>
 
               <div className="games__display-tags">
-                {gamesData[activeGame].id === 1 ? (
-                  <>
-                    <span className="games__display-tag" style={{ borderColor: gamesData[activeGame].color }}>Action</span>
-                    <span className="games__display-tag" style={{ borderColor: gamesData[activeGame].color }}>Rhythm</span>
-                    <span className="games__display-tag" style={{ borderColor: gamesData[activeGame].color }}>Multiplayer</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="games__display-tag" style={{ borderColor: gamesData[activeGame].color }}>{t('games', 'genreIdea')}</span>
-                    <span className="games__display-tag" style={{ borderColor: gamesData[activeGame].color }}>{t('games', 'statusInDev')}</span>
-                  </>
-                )}
+                {game.tagKeys.map((key) => (
+                  <span key={key} className="games__display-tag" style={{ borderColor: game.color }}>
+                    {t('games', key)}
+                  </span>
+                ))}
               </div>
 
-              {gamesData[activeGame].steamUrl ? (
+              {game.url ? (
                 <a
-                  href={gamesData[activeGame].steamUrl}
+                  href={game.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="games__display-btn"
-                  style={{ background: gamesData[activeGame].color }}
+                  style={{ background: game.color }}
                 >
-                  {gamesData[activeGame].id === 1 ? t('games', 'playDemo') : t('games', 'learnMore')}
+                  {t('games', game.ctaKey)}
                 </a>
               ) : (
                 <button
                   className="games__display-btn games__display-btn--disabled"
-                  style={{ background: gamesData[activeGame].color, opacity: 0.5, cursor: 'not-allowed' }}
+                  style={{ background: game.color, opacity: 0.5, cursor: 'not-allowed' }}
                   disabled
                 >
-                  {t('games', 'comingSoonBtn')}
+                  {t('games', game.ctaKey)}
                 </button>
               )}
 
-              {gamesData[activeGame].trailerId && (
-                <div className="games__trailer" style={{ '--game-color': gamesData[activeGame].color }}>
+              {game.trailerId && (
+                <div className="games__trailer" style={{ '--game-color': game.color }}>
                   <span className="games__trailer-label">▶ {t('games', 'trailerLabel')}</span>
                   <div className="games__trailer-frame">
                     <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${gamesData[activeGame].trailerId}?rel=0`}
-                      title={`${gamesData[activeGame].title} – ${t('games', 'trailerLabel')}`}
+                      src={`https://www.youtube-nocookie.com/embed/${game.trailerId}?rel=0`}
+                      title={`${titleOf(game)} – ${t('games', 'trailerLabel')}`}
                       loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerPolicy="strict-origin-when-cross-origin"
