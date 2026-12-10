@@ -270,6 +270,32 @@
   background: var(--color-primary);
 }
 
+/* Tablet: full navbar, but tighter social icons so the language switch fits */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar__container {
+    padding: 0 1rem;
+  }
+
+  .navbar__socials {
+    gap: 0;
+    padding-right: 0.4rem;
+  }
+
+  .navbar__social {
+    width: 26px;
+    height: 26px;
+  }
+
+  .navbar__social svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .navbar__lang-switch {
+    margin-left: 0.4rem;
+  }
+}
+
 /* Mobile */
 @media (max-width: 768px) {
   .navbar {

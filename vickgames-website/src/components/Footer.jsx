@@ -43,6 +43,7 @@ function Footer() {
               <li><a href="https://www.reddit.com/r/BeatABoo/" target="_blank" rel="noopener noreferrer">Reddit</a></li>
               <li><a href="https://discord.gg/ykfWGJctDV" target="_blank" rel="noopener noreferrer">Discord</a></li>
               <li><a href="https://www.youtube.com/@BeatABooGame" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+              <li><a href="https://www.linkedin.com/company/vick-games" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               <li><a href="https://github.com/cicikusdev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             </ul>
           </div>
