@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import splitGearArt from '../assets/splitgear-capsule-header.jpg';
 import beatABooArt from '../assets/beataboo-capsule-header.png';
 import scrapItArt from '../assets/scrapit-feature-graphic.png';
 import ideaArt from '../assets/abscinema.png';
@@ -7,6 +8,19 @@ import './Games.css';
 
 // Every visible text is a key under `games` in translations.js.
 const gamesData = [
+  {
+    id: 4,
+    title: 'SplitGear',
+    genreKey: 'genreCombatRacer',
+    descKey: 'splitgearDesc',
+    statusKey: 'statusComingSoon',
+    ctaKey: 'wishlistSteam',
+    tagKeys: ['tagRacing', 'tagCarBuilding', 'tagOnlineCoop'],
+    image: splitGearArt,
+    imageAspect: '920 / 430',
+    color: '#ff5a1f',
+    url: 'https://store.steampowered.com/app/5661540/SplitGear/',
+  },
   {
     id: 1,
     title: 'Beat A Boo!',
