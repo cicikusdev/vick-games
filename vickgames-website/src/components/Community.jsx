@@ -3,10 +3,9 @@ import { useLanguage } from '../context/LanguageContext';
 import './Community.css';
 
 const DISCORD_SERVERS = [
-  { id: 'splitgear', name: 'SplitGear Discord', invite: 'discord.gg/HqKjFMyfW4' },
-  { id: 'beataboo', name: 'Beat A Boo! Discord', invite: 'discord.gg/ykfWGJctDV' },
+  { id: 'splitgear', game: 'SplitGear', name: 'SplitGear Discord', invite: 'discord.gg/HqKjFMyfW4', widgetId: '1574804248116461608' },
+  { id: 'beataboo', game: 'Beat A Boo!', name: 'Beat A Boo! Discord', invite: 'discord.gg/ykfWGJctDV', widgetId: '1483849626976129174' },
 ];
-const DISCORD_WIDGET = 'https://discord.com/widget?id=1483849626976129174&theme=dark';
 
 function Community() {
   const { t } = useLanguage();
@@ -42,7 +41,7 @@ function Community() {
         </div>
 
         <div className="community__grid">
-          {/* Left - Why join */}
+          {/* Why join */}
           <div className="community__panel">
             <ul className="community__perks">
               <li><span className="community__perk-icon">🎸</span>{t('community', 'perk1')}</li>
@@ -71,16 +70,21 @@ function Community() {
             <span className="community__invite">{t('community', 'joinHint')}</span>
           </div>
 
-          {/* Right - Live widget */}
-          <div className="community__widget">
-            <iframe
-              src={DISCORD_WIDGET}
-              title="Beat A Boo! Discord"
-              width="350"
-              height="500"
-              loading="lazy"
-              sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-            ></iframe>
+          {/* Live widgets */}
+          <div className="community__widgets">
+            {DISCORD_SERVERS.map((server) => (
+              <div key={server.id} className={`community__widget community__widget--${server.id}`}>
+                <h3 className="community__widget-title">{server.game}</h3>
+                <iframe
+                  src={`https://discord.com/widget?id=${server.widgetId}&theme=dark`}
+                  title={server.name}
+                  width="350"
+                  height="500"
+                  loading="lazy"
+                  sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+                ></iframe>
+              </div>
+            ))}
           </div>
         </div>
       </div>
