@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import splitGearArt from '../assets/splitgear-capsule-header.jpg';
 import beatABooArt from '../assets/beataboo-capsule-header.png';
-import scrapItArt from '../assets/scrapit-feature-graphic.png';
 import ideaArt from '../assets/abscinema.png';
 import './Games.css';
 
@@ -34,20 +33,6 @@ const gamesData = [
     trailerId: 'eWQwN8-ZinE',
     color: '#9954e2ff',
     url: 'https://store.steampowered.com/app/4537500/Beat_A_Boo/',
-  },
-  {
-    id: 2,
-    title: 'ScrapIt!',
-    genreKey: 'genreTycoon',
-    descKey: 'scrapitDesc',
-    statusKey: 'statusOutNow',
-    ctaKey: 'getOnPlay',
-    tagKeys: ['tagTycoon', 'tagVillage', 'tagPixel'],
-    image: scrapItArt,
-    imageAspect: '1024 / 500',
-    trailerId: 'G4JcFqbOOOs',
-    color: '#ff9f1c',
-    url: 'https://play.google.com/store/apps/details?id=com.vickgames.scrapit',
   },
   {
     id: 3,

@@ -13,7 +13,7 @@ export const translations = {
       subtitle: "An indie game studio trying to not to give your computer a burnout. Our imagination meets with our blood, sweat, and tears. It is mostly the tears.",
       exploreButton: "Explore Our Games",
       storyButton: "Our Story",
-      stat1Number: "3",
+      stat1Number: "2",
       stat1Label: "Games",
       stat2Number: "4",
       stat2Label: "Team Members",
@@ -63,16 +63,9 @@ export const translations = {
       tagRacing: "Racing",
       tagCarBuilding: "Car Building",
       tagOnlineCoop: "Online Co-op",
-      scrapitDesc: "A relaxing junkyard tycoon with a cozy village builder on top. The world ended in junk, so grab wrecks with your claw, melt them down, put robots to work and automate your whole yard. Then spend the loot building a home for the survivors you wake up along the way. Free to play on Android.",
-      statusOutNow: "Out Now!",
-      getOnPlay: "Get it on Google Play →",
-      genreTycoon: "Tycoon & Village Builder",
       tagAction: "Action",
       tagRhythm: "Rhythm",
-      tagMultiplayer: "Multiplayer",
-      tagTycoon: "Tycoon",
-      tagVillage: "Village Builder",
-      tagPixel: "Pixel Art"
+      tagMultiplayer: "Multiplayer"
     },
     team: {
       label: "// 03. THE SQUAD",
@@ -148,7 +141,7 @@ export const translations = {
       subtitle: "Bilgisayarınızı kasmaktan patlatmamaya çalışan bir indie stüdyo. Hayal gücümüz kan, ter ve gözyaşıyla harmanlanıyor. Gerçi %90'ı falan gözyaşı.",
       exploreButton: "Oyunlarımız",
       storyButton: "Biz Kimiz",
-      stat1Number: "3",
+      stat1Number: "2",
       stat1Label: "Oyun",
       stat2Number: "4",
       stat2Label: "Kişi",
@@ -198,16 +191,9 @@ export const translations = {
       tagRacing: "Yarış",
       tagCarBuilding: "Araba Yapma",
       tagOnlineCoop: "Online Co-op",
-      scrapitDesc: "Üstüne şirin bir köy kurma oyunu eklenmiş, rahatlatıcı bir hurdalık işletme oyunu. Dünya hurdaya döndü: enkazları kıskacınla kap, erit, robotları çalıştır ve bütün hurdalığını otomatiğe bağla. Sonra kazandıklarınla yolda uyandırdığın hayatta kalanlara bir yuva kur. Android'de ücretsiz.",
-      statusOutNow: "Çıktı!",
-      getOnPlay: "Google Play'den İndir →",
-      genreTycoon: "Tycoon & Köy Kurma",
       tagAction: "Action",
       tagRhythm: "Rhythm",
-      tagMultiplayer: "Multiplayer",
-      tagTycoon: "Tycoon",
-      tagVillage: "Köy Kurma",
-      tagPixel: "Piksel Sanat"
+      tagMultiplayer: "Multiplayer"
     },
     team: {
       label: "// 03. TAYFA",
